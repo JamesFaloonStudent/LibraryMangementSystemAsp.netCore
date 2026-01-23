@@ -1,3 +1,7 @@
+global using jf_assigment_1.Models;
+
+
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
