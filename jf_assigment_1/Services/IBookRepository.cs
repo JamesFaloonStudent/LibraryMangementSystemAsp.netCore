@@ -12,11 +12,19 @@
 
 
 
-public interface IRepository
+public interface IBookRepository
 {
-    public List<Book> books { get; set; }
+    public List<Book> Books { get; set; }
 
     // Allow user to borrow a book 
     public void BorrowBook(Book book);
+
+    public void ReturnBook(Book book);
+
+    public void GetBookById(int id);
+
+    public void GetBookByName(string name);
+
+    
 
 }
