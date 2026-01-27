@@ -1,0 +1,70 @@
+﻿
+using System.Linq;
+namespace jf_assigment_1.Services;
+
+public class BookRepository : IBookRepository
+{
+    public List<Book> Books { get; set; } = [];
+
+    public void InitializeBooks()
+    {
+        Books = new List<Book>()
+        {
+            new Book
+            {
+                Title = "The Great Gatsby",
+                Author = "F. Scott Fitzgerald",
+                Genre = "Fiction",
+                ISBN = "9780743273565",
+                TotalCopies = 5,
+                AvailableCopies = 5
+            }
+        };
+       
+    }
+
+    public void BorrowBook(Book book)
+    {
+        if (book.AvailableCopies > 0)
+        {
+            book.AvailableCopies--;
+        }
+        else
+        {
+            throw new InvalidOperationException("No copies available to borrow.");
+        }
+    }
+
+    public Book GetBookByISBN(string isbn)
+    {
+        Book? foundBook = Books.First(b => b.ISBN == isbn);
+        if (foundBook == null)
+        {
+            throw new Exception("Book not found");
+        }
+        return foundBook;
+    }
+
+    public Book GetBookByName(string name)
+    {
+        Book? foundBook = Books.First(b => b.Title == name);
+        if (foundBook == null)
+        {
+            throw new Exception("Book not found");
+        }
+        return foundBook;
+
+    }
+
+    
+
+    public void ReturnBook(Book book)
+    {
+        Book? foundBook = Books.First(b => b.ISBN == book.ISBN);
+        if (foundBook == null)
+        {
+            throw new Exception("Book not found");
+        }
+        foundBook.AvailableCopies++;
+    }
+}

@@ -16,14 +16,16 @@ public interface IBookRepository
 {
     public List<Book> Books { get; set; }
 
+    public void InitializeBooks();
+
     // Allow user to borrow a book 
     public void BorrowBook(Book book);
 
     public void ReturnBook(Book book);
 
-    public void GetBookById(int id);
+    public Book GetBookByISBN(string isbn);
 
-    public void GetBookByName(string name);
+    public Book GetBookByName(string name);
 
     
 
