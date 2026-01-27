@@ -1,11 +1,12 @@
 global using jf_assigment_1.Models;
-
+using jf_assigment_1.Services;
 
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddSingleton<IUserRepository, UserRepository>();
 
 var app = builder.Build();
 

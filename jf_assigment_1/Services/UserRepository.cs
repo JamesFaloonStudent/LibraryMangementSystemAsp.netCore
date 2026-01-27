@@ -1,0 +1,52 @@
+﻿using System.Linq;
+namespace jf_assigment_1.Services
+{
+    public class UserRepository : IUserRepository
+    {
+        public List<User> Users { get; set; } = [];
+
+        public void InitializeUsersList()
+        {
+            Users = new List<User>()
+            {
+                new User
+                {
+                    UserId = 1,
+                    FirstName = "James",
+                    LastName = "Faloon",
+                    Email = "james.faloon@bell.net",
+                    PhoneNumber = "123-456-7890",
+                    Password = "password"
+                }
+            };
+        }
+
+        public void AddUser(User user)
+        {
+            Users.Add(user);
+        }
+
+        public User UserSignIn(string email, string password)
+        {
+            User? user = Users.FirstOrDefault(user => user.Password == password && user.Email == email);
+            if (user == null)
+            {
+                throw new UnauthorizedAccessException("Invlaid Crecdentials");
+            }
+            return user;
+
+        }
+
+        public User GetUserById(int id)
+        {
+            User? user = Users.FirstOrDefault(u => u.UserId == id);
+            if (user == null)
+            {
+                throw new Exception("User not not found");
+            }
+            return user;
+        }
+
+        
+    }
+}
