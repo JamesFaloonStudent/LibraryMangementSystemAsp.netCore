@@ -4,7 +4,17 @@ namespace jf_assigment_1.Controllers
 {
     public class AccountController : Controller
     {
-        public IActionResult Index()
+        public IActionResult Login()
+        {
+            return View();
+        }
+
+        public IActionResult SignUp()
+        {
+            return View();
+        }
+
+        public IActionResult Dashboard()
         {
             return View();
         }
