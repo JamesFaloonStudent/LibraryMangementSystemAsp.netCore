@@ -6,10 +6,10 @@ namespace jf_assigment_1.Models
     public class BorrowRecord
     {
         [Required(ErrorMessage = "User ID is Required")]
-        public required User user { get; set; }
+        public required User User { get; set; }
 
         [Required(ErrorMessage = "Book ID is Required")]
-        public required Book book { get; set; }
+        public required Book Book { get; set; }
 
         [Required(ErrorMessage = "Borrow Date is Required")]
         public required DateTime BorrowDate { get; set; }
