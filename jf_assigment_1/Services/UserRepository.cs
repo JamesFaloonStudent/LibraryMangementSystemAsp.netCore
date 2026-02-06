@@ -5,6 +5,11 @@ namespace jf_assigment_1.Services
     {
         public List<User> Users { get; set; } = [];
 
+
+        public UserRepository() 
+        {
+            InitializeUsersList();
+        }
         public void InitializeUsersList()
         {
             Users = new List<User>()
@@ -47,6 +52,14 @@ namespace jf_assigment_1.Services
             return user;
         }
 
-        
+        public void UnqiueEmail(string email) 
+        {
+            User? user = Users.FirstOrDefault(u => u.Email == email);
+            if (user != null)
+            {
+                throw new Exception("Email is already in use");
+                
+            }
+        }
     }
 }

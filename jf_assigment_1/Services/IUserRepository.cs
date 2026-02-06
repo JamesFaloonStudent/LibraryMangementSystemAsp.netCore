@@ -12,6 +12,8 @@
 
         public User UserSignIn(string email, string password);
 
+        public void UnqiueEmail(string email);
+
 
     }
 }

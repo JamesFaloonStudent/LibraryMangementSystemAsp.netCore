@@ -1,6 +1,6 @@
 ﻿using jf_assigment_1.Services;
 using Microsoft.AspNetCore.Mvc;
-
+using jf_assigment_1.Models;
 namespace jf_assigment_1.Controllers
 {
     public class AccountController : Controller
@@ -24,20 +24,29 @@ namespace jf_assigment_1.Controllers
             try
             {
                 var user = _userRepository.UserSignIn(email, password);
-                return RedirectToAction("Dashboard", "Account");
+                return Redirect("/Account/Dashboard");
 
             }
             catch (UnauthorizedAccessException ex)
             {
                 ViewBag.ErrorMessage = ex.Message;
+                Console.WriteLine(ex.Message);
                 return View();
 
             }
             
         }
 
+        [HttpGet]
         public IActionResult SignUp()
         {
+            return View();
+        }
+
+        [HttpPost]
+        public IActionResult SignUp(User user)
+        {
+            
             return View();
         }
 
