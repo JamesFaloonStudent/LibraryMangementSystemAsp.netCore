@@ -12,6 +12,9 @@
 
         public User UserSignIn(string email, string password);
 
+
+        public bool ValidateUser(User user);
+
         public void UnqiueEmail(string email);
 
 

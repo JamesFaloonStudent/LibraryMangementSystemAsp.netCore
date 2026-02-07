@@ -26,8 +26,21 @@ namespace jf_assigment_1.Services
             };
         }
 
-        public void AddUser(User user)
+        
+        public void ValidateUser(User user)
         {
+            if (string.IsNullOrEmpty(user.FirstName) || string.IsNullOrEmpty(user.LastName) || string.IsNullOrEmpty(user.Email) || string.IsNullOrEmpty(user.Password))
+            {
+                throw new Exception("All fields are required");
+            }
+        }
+
+
+        public void AddUser(User user)
+        { 
+         
+
+
             Users.Add(user);
         }
 
@@ -60,6 +73,11 @@ namespace jf_assigment_1.Services
                 throw new Exception("Email is already in use");
                 
             }
+        }
+
+        bool IUserRepository.ValidateUser(User user)
+        {
+            throw new NotImplementedException();
         }
     }
 }

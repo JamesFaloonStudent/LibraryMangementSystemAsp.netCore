@@ -5,6 +5,11 @@ namespace jf_assigment_1.Services;
 public class BookRepository : IBookRepository
 {
     public List<Book> Books { get; set; } = [];
+    
+    public BookRepository() 
+    {
+        InitializeBooks();
+    }
 
     public void InitializeBooks()
     {
