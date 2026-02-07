@@ -1,4 +1,5 @@
 ﻿using jf_assigment_1.Services;
+using jf_assigment_1.Models;
 namespace Tests;
 
 public class RepositoryTests
@@ -15,6 +16,24 @@ public class RepositoryTests
         _borrowRecordRepository = new BorrowRecordRepository();
         _userRepository.InitializeUsersList();
         _bookRepository.InitializeBooks();
+    }
+
+
+    [Fact]
+    public void TestUserSignUp()
+    {
+        User newUser = new User()
+        {
+            UserId = 2,
+            FirstName = "John",
+            LastName = "Doe",
+            Password = "password",
+            Email = "JohnDoe@bell.net"
+        };
+
+        _userRepository.ValidateUserSignUp(newUser);
+        Assert.Contains(newUser, _userRepository.Users);
+
     }
 }
    

@@ -37,8 +37,16 @@ namespace jf_assigment_1.Services
 
 
         public void AddUser(User user)
-        { 
-         
+        {
+            try
+            {
+                ValidateUser(user);
+            } 
+            catch (Exception ex)
+            {
+                throw new Exception($"User validation failed: {ex.Message}");
+            }
+
 
 
             Users.Add(user);
@@ -65,19 +73,20 @@ namespace jf_assigment_1.Services
             return user;
         }
 
-        public void UnqiueEmail(string email) 
+        /*
+         * Validate user sign up information
+         * emails must be unique 
+         */
+        public void ValidateUserSignUp(User user)
         {
-            User? user = Users.FirstOrDefault(u => u.Email == email);
-            if (user != null)
+            User? userWithSameEmail = Users.FirstOrDefault(u => u.Email == user.Email);
+
+            if (userWithSameEmail != null)
             {
                 throw new Exception("Email is already in use");
-                
             }
-        }
 
-        bool IUserRepository.ValidateUser(User user)
-        {
-            throw new NotImplementedException();
+
         }
     }
 }

@@ -43,11 +43,37 @@ namespace jf_assigment_1.Controllers
             return View();
         }
 
+
+        [HttpGet]
+        public IActionResult Results()
+        {
+            return View();
+        }
+
+
+
         [HttpPost]
         public IActionResult SignUp(User user)
         {
+            if (user == null)
+            {
+                ViewBag.ErrorMessage = "Invalid user data.";
+                return View();
+            }
+
+            try
+            {
+                _userRepository.AddUser(user);
+                ViewBag.Result = "User registered successfully!";
+                return Redirect("/Account/Results");
+            }
+            catch (Exception ex)
+            {
+                ViewBag.Message = ex.Message;
+                Console.WriteLine(ex.Message);
+                return View();
+            }
             
-            return View();
         }
 
         public IActionResult Dashboard()
