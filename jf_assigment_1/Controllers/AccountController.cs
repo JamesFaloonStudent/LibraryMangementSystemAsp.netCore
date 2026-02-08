@@ -3,14 +3,8 @@ using Microsoft.AspNetCore.Mvc;
 using jf_assigment_1.Models;
 namespace jf_assigment_1.Controllers
 {
-    public class AccountController : Controller
+    public class AccountController(IUserRepository _userRepository, IUserSession _sessionManger) : Controller
     {
-        private IUserRepository _userRepository;
-
-        public AccountController(IUserRepository userRepository) 
-        {
-            _userRepository = userRepository;
-        }
 
         [HttpGet]
         public IActionResult Login()
@@ -24,6 +18,7 @@ namespace jf_assigment_1.Controllers
             try
             {
                 var user = _userRepository.UserSignIn(email, password);
+                _sessionManger.SetSessionKey("email", email);
                 return Redirect("/Account/Dashboard");
 
             }
@@ -60,7 +55,6 @@ namespace jf_assigment_1.Controllers
                 ViewBag.ErrorMessage = "Invalid user data.";
                 return View();
             }
-
             try
             {
                 _userRepository.AddUser(user);
@@ -76,9 +70,33 @@ namespace jf_assigment_1.Controllers
             
         }
 
+        [HttpGet]
         public IActionResult Dashboard()
         {
+            string? email = _sessionManger.GetSessionKeyValue("email");
+            if (email == null)
+            {
+                HttpContext.Session.Clear();
+                return Redirect("/Account/Login");
+            }
+            try
+            {
+                ViewBag.Username = _userRepository.GetUserByEmail(email).FirstName;
+            } catch (Exception)
+            {
+                HttpContext.Session.Clear();
+                return Redirect("/Account/Login");
+            }
+            
             return View();
+        }
+
+
+        
+        public IActionResult Logout()
+        {
+            _sessionManger.ClearSession();
+            return Redirect("/Account/Login");
         }
     }
 }

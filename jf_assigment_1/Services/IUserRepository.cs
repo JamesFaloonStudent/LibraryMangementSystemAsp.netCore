@@ -10,6 +10,8 @@
 
         public User GetUserById(int id);
 
+        public User GetUserByEmail(string email);
+
         public User UserSignIn(string email, string password);
 
         public void ValidateUserSignUp(User user);

@@ -4,12 +4,13 @@ namespace jf_assigment_1.Services
     public class UserRepository : IUserRepository
     {
         public List<User> Users { get; set; } = [];
-
+        
 
         public UserRepository() 
         {
             InitializeUsersList();
         }
+
         public void InitializeUsersList()
         {
             Users = new List<User>()
@@ -87,6 +88,16 @@ namespace jf_assigment_1.Services
             }
 
 
+        }
+
+        public User GetUserByEmail(string email)
+        {
+            User? user = Users.FirstOrDefault(u => u.Email == email);
+            if (user == null)
+            {
+                throw new Exception("User not found");
+            }
+            return user;
         }
     }
 }
