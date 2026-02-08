@@ -61,6 +61,10 @@ namespace jf_assigment_1.Controllers
                 ViewBag.Result = "User registered successfully!";
                 return Redirect("/Account/Results");
             }
+            catch (MissingFieldsException)
+            {
+                return View();
+            }
             catch (EmailException ex)
             {
                 ModelState.AddModelError("Email", ex.Message);

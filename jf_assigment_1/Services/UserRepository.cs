@@ -35,6 +35,10 @@ namespace jf_assigment_1.Services
             {
                 ValidateUserSignUp(user);
             } 
+            catch (MissingFieldException ex)
+            {
+                throw new MissingFieldException($"{ex.Message}");
+            }
             catch (EmailException ex)
             {
                 throw new EmailException($"{ex.Message}");
@@ -75,6 +79,12 @@ namespace jf_assigment_1.Services
         {
             Regex phoneNumberRegex = new Regex("\\d{3}-\\d{3}-\\d{4}");
             User? userWithSameEmail = Users.FirstOrDefault(u => u.Email == user.Email);
+
+
+            if (user.FirstName == null || user.LastName == null || user.Email == null || user.PhoneNumber == null || user.Password == null || user.ConfirmPassword == null)
+            {
+                throw new MissingFieldException("All fields are required");
+            }
 
             if (userWithSameEmail != null)
             {
