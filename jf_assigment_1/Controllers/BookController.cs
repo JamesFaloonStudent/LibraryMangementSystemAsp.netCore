@@ -22,16 +22,39 @@ namespace jf_assigment_1.Controllers
             return View(borrowRecord);
         }
 
-        public string? CheckValidSession()
+
+        [HttpPost]
+        public IActionResult Borrow(string isbn)
+        {
+           
+            string? email = this.CheckValidSession();
+            User user = userRepository.GetUserByEmail(email);
+            Book book = bookRepository.GetBookByISBN(isbn);
+            Console.WriteLine($"User {user.Email} is borrowing book {book.Title} with {isbn}");
+            BorrowRecord borrowRecord = new BorrowRecord
+                {
+                    User = user,
+                    Book = book,
+                    BorrowDate = DateTime.Now
+                };
+            borrowRecordRepository.AddBorrowRecord(borrowRecord);
+            ViewBag.Message = $"You have successfully borrowed '{book.Title}'";
+            return View("ResultsPage");
+        }
+
+        public string CheckValidSession()
         {
             string? email = sessionManager.GetSessionKeyValue("email");
-            if (email == null)
+            if (email != null)
             {
-                sessionManager.ClearSession();
-                Redirect("/Account/Login");
+                return email;
+                
             }
 
-            return email;
+            sessionManager.ClearSession();
+            Redirect("/Account/Login");
+            return "";
+
         }
     }
 }

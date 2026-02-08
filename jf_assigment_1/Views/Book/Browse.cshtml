@@ -14,16 +14,25 @@
 <table class="table">
     <thead>
         <tr> 
+            <th> ISBN </th>
             <th> Title </th>
             <th> Author </th>
+            <th> Borrow Book </th>
         </tr>
     </thead>
     <tbody>
         @foreach (var book in Model)
         {
             <tr>
+                <td> @book.ISBN </td>
                 <td> @book.Title </td>
                 <td> @book.Author </td>
+                <td> 
+                    <form asp-controller="Book" asp-action="Borrow" method="post">
+                        <input type="hidden" name="isbn" value="@book.ISBN" />
+                        <button type="submit" class="btn btn-primary"> Borrow </button>
+                    </form>
+                </td>
             </tr>
         }
     </tbody> 
