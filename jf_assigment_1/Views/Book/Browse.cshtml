@@ -14,8 +14,8 @@
 <table class="table">
     <thead>
         <tr> 
-            <th> ISBN </th>
             <th> Title </th>
+            <th> Available Copies </th>
             <th> Author </th>
             <th> Borrow Book </th>
         </tr>
@@ -24,8 +24,8 @@
         @foreach (var book in Model)
         {
             <tr>
-                <td> @book.ISBN </td>
                 <td> @book.Title </td>
+                <td> @book.AvailableCopies </td>
                 <td> @book.Author </td>
                 <td> 
                     <form asp-controller="Book" asp-action="Borrow" method="post">

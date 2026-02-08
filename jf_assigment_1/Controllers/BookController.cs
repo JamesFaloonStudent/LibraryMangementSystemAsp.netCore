@@ -38,6 +38,7 @@ namespace jf_assigment_1.Controllers
                     BorrowDate = DateTime.Now
                 };
             borrowRecordRepository.AddBorrowRecord(borrowRecord);
+            book.AvailableCopies--;
             ViewBag.Message = $"You have successfully borrowed '{book.Title}'";
             return View("ResultsPage");
         }
@@ -51,6 +52,7 @@ namespace jf_assigment_1.Controllers
             Console.WriteLine($"User {user.Email} is returning book {book.Title} with {isbn}");
             BorrowRecord borrowRecord = borrowRecordRepository.GetActiveBorrowRecord(user, book);
             borrowRecordRepository.ReturnBook(borrowRecord);
+            book.AvailableCopies++;
             ViewBag.Message = $"You have successfully returned '{book.Title}'";
             return View("ResultsPage");
         }
