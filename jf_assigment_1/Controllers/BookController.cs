@@ -42,6 +42,19 @@ namespace jf_assigment_1.Controllers
             return View("ResultsPage");
         }
 
+        [HttpPost]
+        public IActionResult Return(string isbn)
+        {
+            string? email = this.CheckValidSession();
+            User user = userRepository.GetUserByEmail(email);
+            Book book = bookRepository.GetBookByISBN(isbn);
+            Console.WriteLine($"User {user.Email} is returning book {book.Title} with {isbn}");
+            BorrowRecord borrowRecord = borrowRecordRepository.GetActiveBorrowRecord(user, book);
+            borrowRecordRepository.ReturnBook(borrowRecord);
+            ViewBag.Message = $"You have successfully returned '{book.Title}'";
+            return View("ResultsPage");
+        }
+
         public string CheckValidSession()
         {
             string? email = sessionManager.GetSessionKeyValue("email");

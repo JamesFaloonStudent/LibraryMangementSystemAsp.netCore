@@ -18,6 +18,7 @@
             <th> Borrow Date </th>
             <th> Return Date </th>
             <th> Days till Overdue </th>
+            <th> Return Book </th>
         </tr>
     </thead>
     <tbody>
@@ -27,7 +28,8 @@
                 <td> @borrowRecord.Book.Title </td>
                 <td> @borrowRecord.BorrowDate </td>
                 <td> @borrowRecord.ReturnDate </td>
-                <td> @{
+                <td> 
+                    @{
                         if (borrowRecord.IsOverdue)
                         {
                             <span style="color: red;">Overdue</span>
@@ -37,8 +39,14 @@
                             var daysTillOverdue = (borrowRecord.ReturnDate - DateTime.Now);
                             @($"{daysTillOverdue} days")                            
                         }
-                }
-                        </td>
+                    }
+                </td>
+                <td> 
+                    <form asp-controller="Book" asp-action="Return" method="post">
+                        <input type="hidden" name="isbn" value="@borrowRecord.Book.ISBN" />
+                        <button type="submit" class="btn btn-primary"> Return </button>
+                    </form>
+                </td>
             </tr>
         }
     </tbody>
