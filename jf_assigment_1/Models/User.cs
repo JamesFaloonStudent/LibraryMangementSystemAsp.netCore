@@ -13,13 +13,22 @@ namespace jf_assigment_1.Models
         public string? LastName { get; set; }
 
         [Required(ErrorMessage = "User Email is Required")]
-        public required string Email { get; set; }
+        public string? Email { get; set; }
 
         
         [Required(ErrorMessage = "User Phone Number is Required")]
         public string? PhoneNumber { get; set; }
 
         [Required(ErrorMessage = "User Password is Required")]
-        public required string Password { get; set; }
+        [DataType(DataType.Password)]
+        public string? Password { get; set; }
+
+
+
+        [Required(ErrorMessage = "Confirm Password is Required")]
+        [DataType(DataType.Password)]
+        [Compare("Password", ErrorMessage = "Passwords do not match.")]
+        public string? ConfirmPassword { get; set; }
+
     }
 }

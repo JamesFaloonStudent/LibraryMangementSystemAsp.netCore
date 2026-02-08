@@ -6,53 +6,51 @@
     ViewData["Title"] = "Login";
 }
 
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head>
-    <title></title>
-    <script>
-        form.addEventListener("submit", function (event) {
-            var password = document.getElementById("Password").value;
-            var confirmPassword = document.getElementById("ConfirmPassword").value;
-            if (password !== confirmPassword) {
-                event.preventDefault(); // Prevent form submission
-                alert("Passwords do not match. Please try again.");
-            }
-        });
-    </script>
-</head>
-<body>
-    <div class="container">
-        <h4 class="display-h4 text-center"> Sign Up </h4>
-        <hr />
-        <form asp-action="SignUp" method="post" >
-            <div asp-validation-summary="ModelOnly"> </div>
-            <div class="mb-3">
-                <label asp-for="FirstName" class="form-label">First Name </label>
-                <input asp-for="FirstName" class="form-control">
-            </div>
-            <div class="mb-3">
-                <label asp-for="LastName" class="form-label">Last Name</label>
-                <input asp-for="LastName" class="form-control">
-            </div>
-            <div class="mb-3">
-                <label asp-for="Email" class="form-label">Email address</label>
-                <input asp-for="Email" type="email" class="form-control">
-            </div>
-            <div class="mb-3">
-                <label asp-for="PhoneNumber" class="form-label">Phone Number</label>
-                <input asp-for="PhoneNumber" type="text" class="form-control">
-            </div>
-            <div class="mb-3">
-                <label for="exampleInputPassword1" class="form-label">Password</label>
-                <input type="password" class="form-control">
-            </div>
-            <div class="mb-3">
-                <label asp-for="Password" class="form-label">Confirm Password</label>
-                <input asp-for="Password" type="password" class="form-control">
-            </div>
-            <button type="submit" class="btn btn-primary"> Submit </button>
-        </form>
 
-    </div>
-</body>
-</html>
+
+
+<div class="container">
+    <h4 class="display-h4 text-center"> Sign Up </h4>
+    <hr />
+    <form asp-action="SignUp" method="post" >
+        <div asp-validation-summary="ModelOnly"> </div>
+        <div class="mb-3">
+            <label asp-for="FirstName" class="form-label">First Name </label>
+            <input asp-for="FirstName" class="form-control">
+            <span asp-validation-for="FirstName" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="LastName" class="form-label">Last Name</label>
+            <input asp-for="LastName" class="form-control">
+            <span asp-validation-for="LastName" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label">Email address</label>
+            <input asp-for="Email" type="email" class="form-control">
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="PhoneNumber" class="form-label">Phone Number</label>
+            <input asp-for="PhoneNumber" type="text" class="form-control">
+            <span asp-validation-for="FirstName" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Password" class="form-label">Password</label>
+            <input asp-for="Password" type="password" class="form-control">
+            <span asp-validation-for="Password" class="text-danger"> </span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="ConfirmPassword" class="form-label">Confirm Password</label>
+            <input asp-for="ConfirmPassword" type="password" class="form-control">
+            <span asp-validation-for="ConfirmPassword" class="text-danger"> </span>
+        </div>
+        <button type="submit" class="btn btn-primary"> Submit </button>
+    </form>
+
+</div>
+
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
