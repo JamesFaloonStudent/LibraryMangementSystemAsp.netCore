@@ -1,4 +1,6 @@
-﻿using System.Linq;
+﻿using jf_assigment_1.Models.Exceptions;
+using System.Linq;
+using System.Text.RegularExpressions;
 namespace jf_assigment_1.Services
 {
     public class UserRepository : IUserRepository
@@ -41,15 +43,16 @@ namespace jf_assigment_1.Services
         {
             try
             {
-                ValidateUser(user);
+                ValidateUserSignUp(user);
             } 
-            catch (Exception ex)
+            catch (EmailException ex)
             {
-                throw new Exception($"User validation failed: {ex.Message}");
+                throw new EmailException($"{ex.Message}");
             }
-
-
-
+            catch(PhoneException ex)
+            {
+                throw new PhoneException($"{ex.Message}");
+            }        
             Users.Add(user);
         }
 
@@ -58,7 +61,7 @@ namespace jf_assigment_1.Services
             User? user = Users.FirstOrDefault(user => user.Password == password && user.Email == email);
             if (user == null)
             {
-                throw new UnauthorizedAccessException("Invlaid Crecdentials");
+                throw new UnauthorizedAccessException("Invalid Credentials");
             }
             return user;
 
@@ -80,12 +83,20 @@ namespace jf_assigment_1.Services
          */
         public void ValidateUserSignUp(User user)
         {
+            Regex phoneNumberRegex = new Regex("\\d{3}-\\d{3}-\\d{4}");
             User? userWithSameEmail = Users.FirstOrDefault(u => u.Email == user.Email);
 
             if (userWithSameEmail != null)
             {
-                throw new Exception("Email is already in use");
+                throw new EmailException("Email is already in use");
             }
+
+
+            if (string.IsNullOrWhiteSpace(user.PhoneNumber) || !phoneNumberRegex.IsMatch(user.PhoneNumber))
+            {
+                throw new PhoneException("Invalid Phone Number (format must be 999-999-9999)");
+            }
+
 
 
         }
@@ -101,3 +112,6 @@ namespace jf_assigment_1.Services
         }
     }
 }
+
+
+

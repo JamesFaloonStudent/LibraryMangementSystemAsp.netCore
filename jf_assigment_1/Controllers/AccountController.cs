@@ -1,6 +1,7 @@
 ﻿using jf_assigment_1.Services;
 using Microsoft.AspNetCore.Mvc;
 using jf_assigment_1.Models;
+using jf_assigment_1.Models.Exceptions;
 namespace jf_assigment_1.Controllers
 {
     public class AccountController(IUserRepository _userRepository, IUserSession _sessionManger) : Controller
@@ -24,8 +25,7 @@ namespace jf_assigment_1.Controllers
             }
             catch (UnauthorizedAccessException ex)
             {
-                ViewBag.ErrorMessage = ex.Message;
-                Console.WriteLine(ex.Message);
+                ModelState.AddModelError("Password", ex.Message);
                 return View();
 
             }
@@ -61,10 +61,14 @@ namespace jf_assigment_1.Controllers
                 ViewBag.Result = "User registered successfully!";
                 return Redirect("/Account/Results");
             }
-            catch (Exception ex)
+            catch (EmailException ex)
             {
-                ViewBag.Message = ex.Message;
-                Console.WriteLine(ex.Message);
+                ModelState.AddModelError("Email", ex.Message);
+                return View();
+            }
+            catch (PhoneException ex)
+            {
+                ModelState.AddModelError("PhoneNumber", ex.Message);
                 return View();
             }
             
