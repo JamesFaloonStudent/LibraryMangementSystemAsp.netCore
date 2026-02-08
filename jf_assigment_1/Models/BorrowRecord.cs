@@ -12,7 +12,26 @@ namespace jf_assigment_1.Models
         public required Book Book { get; set; }
 
         [Required(ErrorMessage = "Borrow Date is Required")]
-        public required DateTime BorrowDate { get; set; }
+
+
+        public DateTime DueDate { get; set; }
+
+
+        public required DateTime BorrowDate { get; set
+            {
+                if (value > DateTime.Now)
+                {
+                    throw new ArgumentException("Borrow date cannot be in the future.");
+                }
+                field = value;
+
+                DueDate = DateTime.Now;
+                DueDate = DueDate.AddDays(7.0);
+
+            }
+        }
+
+        
 
         public DateTime? ReturnDate { get; set; }
 

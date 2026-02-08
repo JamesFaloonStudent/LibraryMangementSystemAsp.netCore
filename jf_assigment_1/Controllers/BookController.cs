@@ -41,6 +41,7 @@ namespace jf_assigment_1.Controllers
             borrowRecordRepository.AddBorrowRecord(borrowRecord);
             book.AvailableCopies--;
             ViewBag.Message = $"You have successfully borrowed '{book.Title}'";
+            ViewBag.DueDate = borrowRecord.DueDate.ToShortDateString();
             return View("ResultsPage");
         }
 

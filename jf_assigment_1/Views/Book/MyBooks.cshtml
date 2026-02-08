@@ -16,8 +16,8 @@
         <tr>
             <th> Title </th>
             <th> Borrow Date </th>
-            <th> Return Date </th>
-            <th> Days till Overdue </th>
+            <th> Due Date </th>
+            <th> Days Till Overdue </th>
             <th> Return Book </th>
         </tr>
     </thead>
@@ -27,19 +27,22 @@
             <tr>
                 <td> @borrowRecord.Book.Title </td>
                 <td> @borrowRecord.BorrowDate </td>
-                <td> @borrowRecord.ReturnDate </td>
+                <td> @borrowRecord.DueDate </td>
                 <td> 
                     @{
-                        if (borrowRecord.IsOverdue)
+                        var daysTillOverdue = Math.Ceiling((borrowRecord.DueDate - DateTime.Now).TotalDays);
+                        if (daysTillOverdue < 0)
                         {
-                            <span style="color: red;">Overdue</span>
+                            borrowRecord.IsOverdue = true;
+                            <span class="text-danger"> Overdue by @(-daysTillOverdue) days </span>
                         }
                         else
                         {
-                            var daysTillOverdue = (borrowRecord.ReturnDate - DateTime.Now);
-                            @($"{daysTillOverdue} days")                            
+                            @($"{daysTillOverdue} days")
                         }
+                    
                     }
+
                 </td>
                 <td> 
                     <form asp-controller="Book" asp-action="Return" method="post">
