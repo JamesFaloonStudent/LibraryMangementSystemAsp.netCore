@@ -11,10 +11,13 @@
 <h1> Browse Books</h1>
 
 
+
 <table class="table">
     <thead>
         <tr> 
+            <th> ISBN </th>
             <th> Title </th>
+            <th> Genre </th>
             <th> Available Copies </th>
             <th> Author </th>
             <th> Borrow Book </th>
@@ -24,9 +27,21 @@
         @foreach (var book in Model)
         {
             <tr>
+                <td> @book.ISBN </td>
                 <td> @book.Title </td>
+                <td> 
+                    <form asp-controller="Book" asp-action="Genre" method="post">
+                        <input type="hidden" name="genre" value="@book.Genre" />
+                        <button type="submit" class="btn btn-primary"> @book.Genre </button>
+                    </form>
+                </td>
                 <td> @book.AvailableCopies </td>
-                <td> @book.Author </td>
+                <td>
+                    <form asp-controller="Book" asp-action="Author" method="post">
+                        <input type="hidden" name="author" value="@book.Author" />
+                        <button type="submit" class="btn btn-primary"> @book.Author </button>
+                    </form>
+                </td>
                 <td> 
                     <form asp-controller="Book" asp-action="Borrow" method="post">
                         <input type="hidden" name="isbn" value="@book.ISBN" />
@@ -37,3 +52,11 @@
         }
     </tbody> 
 </table>
+
+@{
+    if(ViewBag.SearchType != "")
+    {
+        <a class="btn btn-primary" asp-controller="Book" asp-action="Browse"> Browse All Books </a>
+    }
+
+}

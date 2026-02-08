@@ -113,4 +113,14 @@ public class BookRepository : IBookRepository
     {
         return Books.Where(b => b.AvailableCopies > 0).ToList();
     }
+
+    public List<Book>? GetBooksByGenre(string genre)
+    {
+        return Books.Where(b => b.Genre.Equals(genre, StringComparison.OrdinalIgnoreCase)).ToList();
+    }
+
+    public List<Book>? GetBooksByAuthor(string author)
+    {
+        return Books.Where(b => b.Author.Equals(author, StringComparison.OrdinalIgnoreCase)).ToList();
+    }
 }

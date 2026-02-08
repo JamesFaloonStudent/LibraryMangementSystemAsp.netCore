@@ -25,7 +25,13 @@ public interface IBookRepository
 
     public Book GetBookByISBN(string isbn);
 
+    
+
     public List<Book>? GetAvailableBooks();
+
+    public List<Book>? GetBooksByGenre(string genre);
+
+    public List<Book>? GetBooksByAuthor(string author);
 
     public Book GetBookByName(string name);
 

@@ -10,6 +10,7 @@ namespace jf_assigment_1.Controllers
         public IActionResult Browse()
         {
             this.CheckValidSession();
+            ViewBag.SearchType = "";
             return View(bookRepository.GetAvailableBooks());
         }
 
@@ -42,6 +43,25 @@ namespace jf_assigment_1.Controllers
             ViewBag.Message = $"You have successfully borrowed '{book.Title}'";
             return View("ResultsPage");
         }
+
+
+        [HttpPost]
+        public IActionResult Genre(string genre)
+        {
+            this.CheckValidSession();
+            ViewBag.SearchType = "Genre";
+            return View("Browse", bookRepository.GetBooksByGenre(genre));
+        }
+
+
+        [HttpPost]
+        public IActionResult Author(string author)
+        {
+            this.CheckValidSession();
+            ViewBag.SearchType = "Author";
+            return View("Browse", bookRepository.GetBooksByAuthor(author));
+        }
+
 
         [HttpPost]
         public IActionResult Return(string isbn)
