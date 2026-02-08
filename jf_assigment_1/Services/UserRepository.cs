@@ -28,17 +28,7 @@ namespace jf_assigment_1.Services
                 }
             };
         }
-
-        
-        public void ValidateUser(User user)
-        {
-            if (string.IsNullOrEmpty(user.FirstName) || string.IsNullOrEmpty(user.LastName) || string.IsNullOrEmpty(user.Email) || string.IsNullOrEmpty(user.Password))
-            {
-                throw new Exception("All fields are required");
-            }
-        }
-
-
+                
         public void AddUser(User user)
         {
             try
