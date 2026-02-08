@@ -61,7 +61,7 @@ public class BookRepository : IBookRepository
 
     }
 
-    
+  
 
     public void ReturnBook(Book book)
     {
@@ -71,5 +71,10 @@ public class BookRepository : IBookRepository
             throw new Exception("Book not found");
         }
         foundBook.AvailableCopies++;
+    }
+
+    public List<Book>? GetAvailableBooks()
+    {
+        return Books.Where(b => b.AvailableCopies > 0).ToList();
     }
 }
