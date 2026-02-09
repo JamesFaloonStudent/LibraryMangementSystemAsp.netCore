@@ -10,12 +10,18 @@ namespace jf_assigment_1.Controllers
         [HttpGet]
         public IActionResult Login()
         {
+            string? email = _sessionManger.GetSessionKeyValue("email");
+            if (email != null)
+            {
+                return Redirect("/");
+            }
             return View();
         }
 
         [HttpPost]
         public IActionResult Login(string email, string password)
         {
+            
             try
             {
                 var user = _userRepository.UserSignIn(email, password);
@@ -100,7 +106,7 @@ namespace jf_assigment_1.Controllers
         }
 
 
-        
+        [HttpGet]
         public IActionResult Logout()
         {
             _sessionManger.ClearSession();
