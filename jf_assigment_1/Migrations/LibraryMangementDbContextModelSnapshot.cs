@@ -47,7 +47,7 @@ namespace jf_assigment_1.Migrations
 
                     b.HasKey("ISBN");
 
-                    b.ToTable("Books");
+                    b.ToTable("Books", (string)null);
                 });
 
             modelBuilder.Entity("jf_assigment_1.Models.BorrowRecord", b =>
@@ -83,7 +83,7 @@ namespace jf_assigment_1.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("BorrowRecord");
+                    b.ToTable("BorrowRecord", (string)null);
                 });
 
             modelBuilder.Entity("jf_assigment_1.Models.User", b =>
@@ -120,7 +120,7 @@ namespace jf_assigment_1.Migrations
 
                     b.HasKey("UserId");
 
-                    b.ToTable("Users");
+                    b.ToTable("Users", (string)null);
                 });
 
             modelBuilder.Entity("jf_assigment_1.Models.BorrowRecord", b =>

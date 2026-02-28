@@ -25,6 +25,8 @@ builder.Services.AddDbContext<LibraryMangementDbContext>(options =>
 
 var app = builder.Build();
 
+LibraryMangementDataSeed.PopulateData(app);
+
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
