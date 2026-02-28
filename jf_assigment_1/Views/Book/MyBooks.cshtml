@@ -30,7 +30,7 @@
                 <td> @borrowRecord.DueDate </td>
                 <td> 
                     @{
-                        var daysTillOverdue = -1; //Math.Ceiling((borrowRecord.DueDate - DateTime.Now).TotalDays);
+                        var daysTillOverdue = Math.Ceiling((borrowRecord.DueDate - DateTime.Now).TotalDays);
                         if (daysTillOverdue < 0)
                         {
                             borrowRecord.IsOverdue = true;
