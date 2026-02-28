@@ -1,6 +1,7 @@
 global using jf_assigment_1.Models;
-
+using jf_assigment_1.Database;
 using jf_assigment_1.Services;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -18,6 +19,9 @@ builder.Services.AddSession(options =>
     options.Cookie.HttpOnly = true;
     options.Cookie.IsEssential = true;
 });
+
+builder.Services.AddDbContext<LibraryMangementDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("Library")));
 
 var app = builder.Build();
 

@@ -5,6 +5,9 @@ namespace jf_assigment_1.Models
 {
     public class BorrowRecord
     {
+
+        public int BorrowRecordId { get; set; }
+
         [Required(ErrorMessage = "User ID is Required")]
         public required User User { get; set; }
 
