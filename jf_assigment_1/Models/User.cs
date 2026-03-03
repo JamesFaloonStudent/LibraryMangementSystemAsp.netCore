@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace jf_assigment_1.Models
 {
@@ -24,7 +25,7 @@ namespace jf_assigment_1.Models
         public string? Password { get; set; }
 
 
-
+        [NotMapped]
         [Required(ErrorMessage = "Confirm Password is Required")]
         [DataType(DataType.Password)]
         [Compare("Password", ErrorMessage = "Passwords do not match.")]

@@ -47,7 +47,7 @@ namespace jf_assigment_1.Migrations
 
                     b.HasKey("ISBN");
 
-                    b.ToTable("Books", (string)null);
+                    b.ToTable("Books");
                 });
 
             modelBuilder.Entity("jf_assigment_1.Models.BorrowRecord", b =>
@@ -58,15 +58,15 @@ namespace jf_assigment_1.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("BorrowRecordId"));
 
-                    b.Property<string>("BookISBN")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(450)");
-
                     b.Property<DateTime>("BorrowDate")
                         .HasColumnType("datetime2");
 
                     b.Property<DateTime>("DueDate")
                         .HasColumnType("datetime2");
+
+                    b.Property<string>("ISBN")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<bool>("IsOverdue")
                         .HasColumnType("bit");
@@ -79,11 +79,11 @@ namespace jf_assigment_1.Migrations
 
                     b.HasKey("BorrowRecordId");
 
-                    b.HasIndex("BookISBN");
+                    b.HasIndex("ISBN");
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("BorrowRecord", (string)null);
+                    b.ToTable("BorrowRecords");
                 });
 
             modelBuilder.Entity("jf_assigment_1.Models.User", b =>
@@ -93,10 +93,6 @@ namespace jf_assigment_1.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("UserId"));
-
-                    b.Property<string>("ConfirmPassword")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Email")
                         .IsRequired()
@@ -120,14 +116,14 @@ namespace jf_assigment_1.Migrations
 
                     b.HasKey("UserId");
 
-                    b.ToTable("Users", (string)null);
+                    b.ToTable("Users");
                 });
 
             modelBuilder.Entity("jf_assigment_1.Models.BorrowRecord", b =>
                 {
                     b.HasOne("jf_assigment_1.Models.Book", "Book")
                         .WithMany()
-                        .HasForeignKey("BookISBN")
+                        .HasForeignKey("ISBN")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 

@@ -1,84 +1,34 @@
 ﻿
+using jf_assigment_1.Database;
+using Microsoft.EntityFrameworkCore;
 using System.Linq;
 namespace jf_assigment_1.Services;
 
-public class BookRepository : IBookRepository
+public class BookRepository(LibraryMangementDbContext dbContext) : IBookRepository
 {
     public List<Book> Books { get; set; } = [];
     
-    public BookRepository() 
+    // Reference for RAWSQL query 
+    public void BorrowBook(string ISBN)
     {
-        InitializeBooks();
-    }
-
-    public void InitializeBooks()
-    {
-        Books = new List<Book>()
+        Book? foundBook = dbContext.Books.First(b => b.ISBN == ISBN);
+        if (foundBook == null)
         {
-            new Book
-            {
-                Title = "The Great Gatsby",
-                Author = "F. Scott Fitzgerald",
-                Genre = "Fiction",
-                ISBN = "9780743273565",
-                TotalCopies = 5,
-                AvailableCopies = 5
-            },
-            new Book
-            {
-                Title = "To Kill a Mockingbird",
-                Author = "Harper Lee",
-                Genre = "Fiction",
-                ISBN = "9780061120084",
-                TotalCopies = 3,
-                AvailableCopies = 3
-            },
-             new Book
-            {
-                Title = "1984",
-                Author = "George Orwell",
-                Genre = "Dystopian",
-                ISBN = "9780451524935",
-                TotalCopies = 4,
-                AvailableCopies = 4
-            },
-              new Book
-            {
-                Title = "Pride and Prejudice",
-                Author = "Jane Austen",
-                Genre = "Romance",
-                ISBN = "9780141439518",
-                TotalCopies = 2,
-                AvailableCopies = 2
-            },
-               new Book
-            {
-                Title = "The Hobbit",
-                Author = "J.R.R. Tolkien",
-                Genre = "Fantasy",
-                ISBN = "9780547928227",
-                TotalCopies = 6,
-                AvailableCopies = 1
-            }
-        };
-       
-    }
-
-    public void BorrowBook(Book book)
-    {
-        if (book.AvailableCopies > 0)
-        {
-            book.AvailableCopies--;
+            throw new Exception("Book not found");
         }
-        else
+        if (foundBook.AvailableCopies <= 0)
         {
-            throw new InvalidOperationException("No copies available to borrow.");
+            throw new Exception("No available copies to borrow");
         }
+        foundBook.AvailableCopies--;
+        dbContext.SaveChanges();
+
+
     }
 
     public Book GetBookByISBN(string isbn)
     {
-        Book? foundBook = Books.First(b => b.ISBN == isbn);
+        Book? foundBook = dbContext.Books.First(b => b.ISBN == isbn);
         if (foundBook == null)
         {
             throw new Exception("Book not found");
@@ -88,7 +38,7 @@ public class BookRepository : IBookRepository
 
     public Book GetBookByName(string name)
     {
-        Book? foundBook = Books.First(b => b.Title == name);
+        Book? foundBook = dbContext.Books.First(b => b.Title == name);
         if (foundBook == null)
         {
             throw new Exception("Book not found");
@@ -101,26 +51,27 @@ public class BookRepository : IBookRepository
 
     public void ReturnBook(Book book)
     {
-        Book? foundBook = Books.First(b => b.ISBN == book.ISBN);
+        Book? foundBook = dbContext.Books.First(b => b.ISBN == book.ISBN);
         if (foundBook == null)
         {
             throw new Exception("Book not found");
         }
         foundBook.AvailableCopies++;
+        dbContext.SaveChanges();
     }
 
     public List<Book>? GetAvailableBooks()
     {
-        return Books.Where(b => b.AvailableCopies > 0).ToList();
+        return dbContext.Books.Where(b => b.AvailableCopies > 0).ToList();
     }
 
     public List<Book>? GetBooksByGenre(string genre)
     {
-        return Books.Where(b => b.Genre.Equals(genre, StringComparison.OrdinalIgnoreCase)).ToList();
+        return dbContext.Books.Where(b => b.Genre.ToLower().Equals(genre.ToLower())).ToList();
     }
 
     public List<Book>? GetBooksByAuthor(string author)
     {
-        return Books.Where(b => b.Author.Equals(author, StringComparison.OrdinalIgnoreCase)).ToList();
+        return dbContext.Books.Where(b => b.Author.ToLower().Equals(author.ToLower())).ToList();
     }
 }
