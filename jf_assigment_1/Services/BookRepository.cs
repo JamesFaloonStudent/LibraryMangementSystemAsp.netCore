@@ -56,7 +56,7 @@ public class BookRepository(LibraryMangementDbContext dbContext) : IBookReposito
         {
             throw new Exception("Book not found");
         }
-        foundBook.AvailableCopies++;
+        foundBook.AvailableCopies++;    
         dbContext.SaveChanges();
     }
 
