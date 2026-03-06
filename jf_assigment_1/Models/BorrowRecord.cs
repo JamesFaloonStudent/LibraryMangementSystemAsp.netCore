@@ -1,19 +1,28 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Data;
 
 namespace jf_assigment_1.Models
 {
     public class BorrowRecord
     {
-        [Required(ErrorMessage = "User ID is Required")]
+
+        public int BorrowRecordId { get; set; }
+
+        [Required]
+        [ForeignKey("User")]
+        public int UserId { get; set; }
+        [Required(ErrorMessage = "User is Required")]
         public required User User { get; set; }
 
-        [Required(ErrorMessage = "Book ID is Required")]
+        [Required]
+        [ForeignKey("Book")]
+        public string ISBN { get; set; }
+
+        [Required(ErrorMessage = "Book is Required")]
         public required Book Book { get; set; }
 
-        [Required(ErrorMessage = "Borrow Date is Required")]
-
-
+       
         public DateTime DueDate { get; set; }
 
 

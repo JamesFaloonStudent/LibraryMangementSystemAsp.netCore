@@ -20,6 +20,12 @@ namespace jf_assigment_1.Controllers
             string? email = this.CheckValidSession();
             User user = userRepository.GetUserByEmail(email);
             List<BorrowRecord> borrowRecord = borrowRecordRepository.GetBorrowRecordsByUser(user);
+
+            foreach (BorrowRecord record in borrowRecord)
+            {
+                record.Book = bookRepository.GetBookByISBN(record.ISBN);
+            }
+            
             return View(borrowRecord);
         }
 
@@ -35,11 +41,13 @@ namespace jf_assigment_1.Controllers
             BorrowRecord borrowRecord = new BorrowRecord
                 {
                     User = user,
+                    UserId = user.UserId,
                     Book = book,
+                    ISBN = book.ISBN,
                     BorrowDate = DateTime.Now
                 };
             borrowRecordRepository.AddBorrowRecord(borrowRecord);
-            book.AvailableCopies--;
+            bookRepository.BorrowBook(isbn);
             ViewBag.Message = $"You have successfully borrowed '{book.Title}'";
             ViewBag.DueDate = borrowRecord.DueDate.ToShortDateString();
             return View("ResultsPage");
@@ -73,7 +81,7 @@ namespace jf_assigment_1.Controllers
             Console.WriteLine($"User {user.Email} is returning book {book.Title} with {isbn}");
             BorrowRecord borrowRecord = borrowRecordRepository.GetActiveBorrowRecord(user, book);
             borrowRecordRepository.ReturnBook(borrowRecord);
-            book.AvailableCopies++;
+            bookRepository.ReturnBook(book);
             ViewBag.Message = $"You have successfully returned '{book.Title}'";
             return View("ResultsPage");
         }

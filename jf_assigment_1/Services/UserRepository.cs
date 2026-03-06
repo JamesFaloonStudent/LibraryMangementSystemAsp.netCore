@@ -1,34 +1,14 @@
 ﻿using jf_assigment_1.Models.Exceptions;
+using jf_assigment_1.Database;
 using System.Linq;
+using Microsoft.EntityFrameworkCore;
 using System.Text.RegularExpressions;
 namespace jf_assigment_1.Services
 {
-    public class UserRepository : IUserRepository
+    public class UserRepository(LibraryMangementDbContext dbContext) : IUserRepository
     {
         public List<User> Users { get; set; } = [];
-        
-
-        public UserRepository() 
-        {
-            InitializeUsersList();
-        }
-
-        public void InitializeUsersList()
-        {
-            Users = new List<User>()
-            {
-                new User
-                {
-                    UserId = 1,
-                    FirstName = "James",
-                    LastName = "Faloon",
-                    Email = "james.faloon@bell.net",
-                    PhoneNumber = "123-456-7890",
-                    Password = "password"
-                }
-            };
-        }
-                
+                        
         public void AddUser(User user)
         {
             try
@@ -46,13 +26,14 @@ namespace jf_assigment_1.Services
             catch(PhoneException ex)
             {
                 throw new PhoneException($"{ex.Message}");
-            }        
-            Users.Add(user);
+            }
+            dbContext.Users.Add(user);
+            dbContext.SaveChanges();
         }
 
         public User UserSignIn(string email, string password)
         {
-            User? user = Users.FirstOrDefault(user => user.Password == password && user.Email == email);
+            User? user = dbContext.Users.FirstOrDefault(user => user.Password == password && user.Email == email);
             if (user == null)
             {
                 throw new UnauthorizedAccessException("Invalid Credentials");
@@ -63,7 +44,7 @@ namespace jf_assigment_1.Services
 
         public User GetUserById(int id)
         {
-            User? user = Users.FirstOrDefault(u => u.UserId == id);
+            User? user = dbContext.Users.FirstOrDefault(u => u.UserId == id);
             if (user == null)
             {
                 throw new Exception("User not not found");
@@ -103,7 +84,7 @@ namespace jf_assigment_1.Services
 
         public User GetUserByEmail(string email)
         {
-            User? user = Users.FirstOrDefault(u => u.Email == email);
+            User? user = dbContext.Users.FirstOrDefault(u => u.Email == email);
             if (user == null)
             {
                 throw new Exception("User not found");
