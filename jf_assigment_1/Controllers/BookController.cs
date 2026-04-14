@@ -1,15 +1,17 @@
-﻿using jf_assigment_1.Services;
+﻿using System.Security.Claims;
+using jf_assigment_1.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace jf_assigment_1.Controllers
 {
-    public class BookController(IBookRepository bookRepository, IBorrowRecordRepository borrowRecordRepository, IUserRepository userRepository, IUserSession sessionManager) : Controller
+    [Authorize]
+    public class BookController(IBookRepository bookRepository, IBorrowRecordRepository borrowRecordRepository, IUserRepository userRepository) : Controller
     {
 
 
         public IActionResult Browse()
         {
-            this.CheckValidSession();
             ViewBag.SearchType = "";
             return View(bookRepository.GetAvailableBooks());
         }
@@ -17,7 +19,12 @@ namespace jf_assigment_1.Controllers
 
         public IActionResult MyBooks()
         {
-            string? email = this.CheckValidSession();
+            string? email = User.FindFirstValue(ClaimTypes.Email);
+            if (string.IsNullOrWhiteSpace(email))
+            {
+                return RedirectToAction("Login", "Account");
+            }
+
             User user = userRepository.GetUserByEmail(email);
             List<BorrowRecord> borrowRecord = borrowRecordRepository.GetBorrowRecordsByUser(user);
 
@@ -33,15 +40,19 @@ namespace jf_assigment_1.Controllers
         [HttpPost]
         public IActionResult Borrow(string isbn)
         {
-           
-            string? email = this.CheckValidSession();
+            string? email = User.FindFirstValue(ClaimTypes.Email);
+            if (string.IsNullOrWhiteSpace(email))
+            {
+                return RedirectToAction("Login", "Account");
+            }
+
             User user = userRepository.GetUserByEmail(email);
             Book book = bookRepository.GetBookByISBN(isbn);
             Console.WriteLine($"User {user.Email} is borrowing book {book.Title} with {isbn}");
             BorrowRecord borrowRecord = new BorrowRecord
                 {
                     User = user,
-                    UserId = user.UserId,
+                    UserId = user.Id,
                     Book = book,
                     ISBN = book.ISBN,
                     BorrowDate = DateTime.Now
@@ -57,7 +68,6 @@ namespace jf_assigment_1.Controllers
         [HttpPost]
         public IActionResult Genre(string genre)
         {
-            this.CheckValidSession();
             ViewBag.SearchType = "Genre";
             return View("Browse", bookRepository.GetBooksByGenre(genre));
         }
@@ -66,7 +76,6 @@ namespace jf_assigment_1.Controllers
         [HttpPost]
         public IActionResult Author(string author)
         {
-            this.CheckValidSession();
             ViewBag.SearchType = "Author";
             return View("Browse", bookRepository.GetBooksByAuthor(author));
         }
@@ -75,7 +84,12 @@ namespace jf_assigment_1.Controllers
         [HttpPost]
         public IActionResult Return(string isbn)
         {
-            string? email = this.CheckValidSession();
+            string? email = User.FindFirstValue(ClaimTypes.Email);
+            if (string.IsNullOrWhiteSpace(email))
+            {
+                return RedirectToAction("Login", "Account");
+            }
+
             User user = userRepository.GetUserByEmail(email);
             Book book = bookRepository.GetBookByISBN(isbn);
             Console.WriteLine($"User {user.Email} is returning book {book.Title} with {isbn}");
@@ -84,21 +98,6 @@ namespace jf_assigment_1.Controllers
             bookRepository.ReturnBook(book);
             ViewBag.Message = $"You have successfully returned '{book.Title}'";
             return View("ResultsPage");
-        }
-
-        public string CheckValidSession()
-        {
-            string? email = sessionManager.GetSessionKeyValue("email");
-            if (email != null)
-            {
-                return email;
-                
-            }
-
-            sessionManager.ClearSession();
-            Redirect("/Account/Login");
-            return "";
-
         }
     }
 }

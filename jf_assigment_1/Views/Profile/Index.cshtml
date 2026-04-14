@@ -1,0 +1,38 @@
+@model User
+
+@{
+    bool isError = (ViewBag.IsError as bool?) ?? false;
+}
+
+<h2>Update Profile</h2>
+
+@if (!string.IsNullOrWhiteSpace(ViewBag.Message))
+{
+    <div class="alert @(isError ? "alert-danger" : "alert-success")" role="alert">
+        @ViewBag.Message
+    </div>
+}
+
+<form asp-action="Update" asp-controller="Profile" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+
+    <div class="mb-3">
+        <label asp-for="UserName">Update Username</label>
+        <input asp-for="UserName" class="form-control" />
+        <span asp-validation-for="UserName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Password">Update Password</label>
+        <input asp-for="Password" type="password" class="form-control" />
+        <span asp-validation-for="Password" class="text-danger"></span>
+    </div>
+   
+
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

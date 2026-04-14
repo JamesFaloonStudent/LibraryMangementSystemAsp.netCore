@@ -1,0 +1,43 @@
+﻿@using jf_assigment_1.Security;
+@model IEnumerable<Notification>
+
+<table class="table">
+<thead>
+    <tr>
+        <th class="col">Message</th>
+        <th class="col">Date</th>
+        <th class="col">Actions</th>
+    </tr>
+</thead>
+<tbody>
+    @if (Model == null || !Model.Any())
+    {
+        <tr>
+            <td colspan="3" class="text-center">No notifications found.</td>
+        </tr>
+    }
+    else
+    {
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td class="col">@item.Message</td>
+                <td class="col">@item.CreatedAt.ToShortDateString()</td>
+                <td class="col">
+                    <form asp-action="Read" asp-route-notificationId="@item.NotificationId" method="post">
+                        <button class="btn btn-primary" type="submit">Read</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    }
+</tbody>
+</table>
+
+@if (User.IsInRole(AppRoles.ITAdmin))
+{
+    <form asp-action="generate" method="post">
+        <button class="btn btn-secondary" type="submit">Generate Notifications for all users </button>
+    </form>
+    
+}

@@ -1,5 +1,5 @@
 ﻿@{
-    bool isSignedIn = Context.Session.GetString("email") != null;
+    bool isSignedIn = Context.User?.Identity?.IsAuthenticated ?? false;
 }
 
 
@@ -43,6 +43,18 @@
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link text-dark" asp-area="" asp-controller="Book" asp-action="MyBooks"> My Books </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Profile" asp-action="Index"> Profile  </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Equipment" asp-action="Index"> Equipment </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Loan" asp-action="Index"> My Loans </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="NotificationPages" asp-action="Index"> Notifications  </a>
                             </li>
                             
                         }                       

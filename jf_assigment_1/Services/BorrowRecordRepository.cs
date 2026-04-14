@@ -14,8 +14,8 @@ namespace jf_assigment_1.Services
         public BorrowRecord GetActiveBorrowRecord(User user, Book book)
         {
             BorrowRecord? foundBorrowRecord = dbContext.BorrowRecords
-                .FirstOrDefault(br => br.User.UserId == user.UserId 
-                                   && br.Book.ISBN == book.ISBN 
+                .FirstOrDefault(br => br.UserId == user.Id
+                                   && br.ISBN == book.ISBN
                                    && br.ReturnDate == null);
             return foundBorrowRecord ?? throw new Exception("No active borrow record found.");
         }
@@ -23,7 +23,7 @@ namespace jf_assigment_1.Services
         public List<BorrowRecord> GetBorrowRecordsByUser(User user)
         {
             List<BorrowRecord> foundBorrowRecords = dbContext.BorrowRecords.Where
-                (br => br.UserId == user.UserId && br.ReturnDate == null).ToList();
+                (br => br.UserId == user.Id && br.ReturnDate == null).ToList();
 
             return foundBorrowRecords ?? throw new Exception("No active borrow record found.");
         }        
@@ -31,8 +31,8 @@ namespace jf_assigment_1.Services
         public void ReturnBook(BorrowRecord borrowRecord)
         {
             BorrowRecord? foundRecord = dbContext.BorrowRecords
-                .FirstOrDefault(br => br.User.UserId == borrowRecord.User.UserId 
-                                   && br.Book.ISBN == borrowRecord.Book.ISBN 
+                .FirstOrDefault(br => br.UserId == borrowRecord.UserId
+                                   && br.ISBN == borrowRecord.ISBN
                                    && br.ReturnDate == null);
 
             if (foundRecord != null)

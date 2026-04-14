@@ -1,0 +1,29 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    
+}
+
+@model Equipment
+
+
+
+<form asp-action="Update" method="post">
+    <div class="form-group">
+        <label asp-for="@Model.AssetTag"></label>
+        <input asp-for="@Model.AssetTag" value="@Model.AssetTag" class="form-control" />
+        <span asp-validation-for="@Model.AssetTag" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="@Model.DeviceName"></label>
+        <input asp-for="@Model.DeviceName" value="@Model.DeviceName" class="form-control" />
+        <span asp-validation-for="@Model.DeviceName" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="@Model.IsAvailable"></label>
+        <input asp-for="@Model.IsAvailable" class="form-check-input" value="@Model.IsAvailable" />
+        <span asp-validation-for="@Model.IsAvailable" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Update</button>
+</form>

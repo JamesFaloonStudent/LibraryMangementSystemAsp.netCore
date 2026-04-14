@@ -1,0 +1,23 @@
+﻿@{
+}
+
+@model Equipment
+
+<form asp-action="Create" method="post">
+    <div class="form-control">
+        <label asp-for="AssetTag"> Asset Tag </label>
+        <input asp-for="AssetTag" class="form-control" />
+        <span asp-validation-for="AssetTag" class="text-danger"></span>
+    </div>
+    <div class="form-control">
+        <label asp-for="DeviceName"> Device Name </label>
+        <input asp-for="DeviceName" class="form-control" />
+        <span asp-validation-for="DeviceName" class="text-danger"></span>
+    </div>
+    <div class="form-control">
+        <label asp-for="IsAvailable"> Is Available </label>
+        <input asp-for="IsAvailable" class="form-check-input" />
+        <span asp-validation-for="IsAvailable" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Create</button>
+</form>
