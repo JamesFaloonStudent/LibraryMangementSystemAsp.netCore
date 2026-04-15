@@ -1,0 +1,28 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+
+@model IEnumerable<LoanSummaryResponse>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th class="col">Equipment Id</th>
+            <th class="col">User Id</th>
+            <th class="col">Checkout Date </th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td class="col">@item.EquipmentId</td>
+                <td class="col">@item.UserId</td>
+                <td class="col">@item.CheckoutDate</td>
+            </tr>
+        }
+    </tbody>
+</table>

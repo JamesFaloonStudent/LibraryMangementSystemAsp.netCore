@@ -3,8 +3,8 @@
     public interface IBorrowRecordRepository
     {   
         public void AddBorrowRecord(BorrowRecord borrowRecord);
-        public List<BorrowRecord> GetBorrowRecordsByUser(User user);
-        public BorrowRecord GetActiveBorrowRecord(User user, Book book);
+        public List<BorrowRecord> GetBorrowRecordsByUser(AppUser user);
+        public BorrowRecord GetActiveBorrowRecord(AppUser user, Book book);
         public void ReturnBook(BorrowRecord borrowRecord);
     }
 }

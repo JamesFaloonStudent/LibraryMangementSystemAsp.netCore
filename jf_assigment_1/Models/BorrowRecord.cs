@@ -13,7 +13,7 @@ namespace jf_assigment_1.Models
         [ForeignKey("User")]
         public int UserId { get; set; }
         [Required(ErrorMessage = "User is Required")]
-        public required User User { get; set; }
+        public required AppUser User { get; set; }
 
         [Required]
         [ForeignKey("Book")]

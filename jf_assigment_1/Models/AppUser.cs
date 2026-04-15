@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace jf_assigment_1.Models;
 
-public class User : IdentityUser<int>
+public class AppUser : IdentityUser<int>
 {
     [NotMapped]
     public int UserId

@@ -1,4 +1,4 @@
-@model User
+@model AppUser
 
 @{
     bool isError = (ViewBag.IsError as bool?) ?? false;
@@ -32,6 +32,14 @@
 
     <button type="submit" class="btn btn-primary">Submit</button>
 </form>
+
+
+@if(User.IsInRole("ITAdmin"))
+{
+    <form method="post" asp-action="GetUsers" asp-controller="Account">
+        <button type="submit" class="btn btn-secondary mt-3">View All Users</button>
+    </form>
+}
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

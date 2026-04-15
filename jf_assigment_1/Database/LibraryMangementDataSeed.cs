@@ -7,32 +7,32 @@ namespace jf_assigment_1.Database;
 
 public class LibraryMangementDataSeed
 {
-    public static void PopulateData(IApplicationBuilder app)
+    public static async Task PopulateData(IApplicationBuilder app)
     {
         using var scope = app.ApplicationServices.CreateScope();
         var context = scope.ServiceProvider.GetRequiredService<LibraryMangementDbContext>();
         var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole<int>>>();
-        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
+        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<AppUser>>();
         var configuration = scope.ServiceProvider.GetRequiredService<IConfiguration>();
 
         context.Database.Migrate();
 
-        SeedBooks(context);
-        SeedRoles(roleManager).GetAwaiter().GetResult();
-        SeedDefaultAdmin(userManager, configuration).GetAwaiter().GetResult();
-        SeedEquipmentAndLoans(context, userManager, configuration).GetAwaiter().GetResult();
-
+        await SeedBooks(context);
+        await SeedRoles(roleManager);
+        await SeedDefaultAdmin(userManager, configuration);
+        await SeedSampleUsers(userManager);
+        await SeedEquipmentAndLoans(context, userManager, configuration);
         context.SaveChanges();
     }
 
-    private static void SeedBooks(LibraryMangementDbContext context)
+    private static async Task SeedBooks(LibraryMangementDbContext context)
     {
         if (context.Books.Any())
         {
             return;
         }
 
-        context.Books.AddRange(
+        await context.Books.AddRangeAsync(
             new Book
             {
                 Title = "The Great Gatsby",
@@ -91,27 +91,35 @@ public class LibraryMangementDataSeed
         {
             await roleManager.CreateAsync(new IdentityRole<int>(AppRoles.ITAdmin));
         }
+        if (!await roleManager.RoleExistsAsync(AppRoles.Patron))
+        {
+            await roleManager.CreateAsync(new IdentityRole<int>(AppRoles.Patron));
+        }
     }
 
-    private static async Task SeedDefaultAdmin(UserManager<User> userManager, IConfiguration configuration)
+    private static async Task SeedDefaultAdmin(UserManager<AppUser> userManager, IConfiguration configuration)
     {
-        string email = configuration["IdentitySeed:AdminEmail"] ?? "itadmin@library.local";
-        string password = configuration["IdentitySeed:AdminPassword"] ?? "Admin#12345";
-        string firstName = configuration["IdentitySeed:AdminFirstName"] ?? "IT";
-        string lastName = configuration["IdentitySeed:AdminLastName"] ?? "Admin";
-        string phone = configuration["IdentitySeed:AdminPhoneNumber"] ?? "111-111-1111";
+        string email = "itadmin@library.local";
+        string password = "Admin#12345";
+        string firstName = "IT";
+        string lastName = "Admin";
+        string phone = "111-111-1111";
+        string department = "Information Technology";
 
-        User? existingUser = await userManager.FindByEmailAsync(email);
+
+        AppUser? existingUser = await userManager.FindByEmailAsync(email);
+
         if (existingUser == null)
         {
-            User adminUser = new User
+            Employee adminUser = new Employee
             {
                 UserName = email,
                 Email = email,
                 FirstName = firstName,
                 LastName = lastName,
                 PhoneNumber = phone,
-                EmailConfirmed = true
+                EmailConfirmed = true,
+                Department = department
             };
 
             IdentityResult createResult = await userManager.CreateAsync(adminUser, password);
@@ -131,6 +139,11 @@ public class LibraryMangementDataSeed
             existingUser.LastName = lastName;
             existingUser.PhoneNumber = phone;
             existingUser.EmailConfirmed = true;
+
+            if (existingUser is Employee employee)
+            {
+                employee.Department = department;
+            }
 
             IdentityResult profileUpdateResult = await userManager.UpdateAsync(existingUser);
             if (!profileUpdateResult.Succeeded)
@@ -163,15 +176,78 @@ public class LibraryMangementDataSeed
         }
     }
 
-    private static async Task SeedEquipmentAndLoans(LibraryMangementDbContext context, UserManager<User> userManager, IConfiguration configuration)
+    private static async Task SeedSampleUsers(UserManager<AppUser> userManager)
+    {
+        var sampleUsers = new List<(string Email, string Password, string FirstName, string LastName, string Phone, string UserType, string? Department)>
+        {
+            ("employee@library.local", "Employee#12345", "John", "Employee", "222-222-2222", "Employee", "Library Services"),
+            ("patron@library.local", "Patron#12345", "Jane", "Patron", "333-333-3333", "Patron", null)
+        };
+
+        foreach (var userInfo in sampleUsers)
+        {
+            AppUser? existing = await userManager.FindByEmailAsync(userInfo.Email);
+            if (existing != null)
+            {
+                continue;
+            }
+
+            AppUser user = userInfo.UserType switch
+            {
+                "Employee" => new Employee
+                {
+                    UserName = userInfo.Email,
+                    Email = userInfo.Email,
+                    FirstName = userInfo.FirstName,
+                    LastName = userInfo.LastName,
+                    PhoneNumber = userInfo.Phone,
+                    EmailConfirmed = true,
+                    Department = userInfo.Department ?? string.Empty
+                },
+                "Patron" => new Patron
+                {
+                    UserName = userInfo.Email,
+                    Email = userInfo.Email,
+                    FirstName = userInfo.FirstName,
+                    LastName = userInfo.LastName,
+                    PhoneNumber = userInfo.Phone,
+                    EmailConfirmed = true
+                },
+                _ => throw new InvalidOperationException($"Unknown user type: {userInfo.UserType}")
+            };
+
+            IdentityResult createResult = await userManager.CreateAsync(user, userInfo.Password);
+            if (!createResult.Succeeded)
+            {
+                string errors = string.Join("; ", createResult.Errors.Select(e => e.Description));
+                throw new InvalidOperationException($"Unable to seed sample {userInfo.UserType} user: {errors}");
+            }
+
+            string roleToAssign = userInfo.UserType switch
+            {
+                "Employee" => AppRoles.Employee,
+                "Patron" => AppRoles.Patron,
+                _ => throw new InvalidOperationException($"Unknown user type: {userInfo.UserType}")
+            };
+
+            IdentityResult roleResult = await userManager.AddToRoleAsync(user, roleToAssign);
+            if (!roleResult.Succeeded)
+            {
+                string errors = string.Join("; ", roleResult.Errors.Select(e => e.Description));
+                throw new InvalidOperationException($"Unable to assign {roleToAssign} role to sample user: {errors}");
+            }
+        }
+    }
+
+    private static async Task SeedEquipmentAndLoans(LibraryMangementDbContext context, UserManager<AppUser> userManager, IConfiguration configuration)
     {
         if (context.Equipment.Any())
         {
             return;
         }
 
-        string adminEmail = configuration["IdentitySeed:AdminEmail"] ?? "itadmin@library.local";
-        User? adminUser = await userManager.FindByEmailAsync(adminEmail);
+        string adminEmail = "itadmin@library.local";
+        AppUser? adminUser = await userManager.FindByEmailAsync(adminEmail);
         if (adminUser == null)
         {
             throw new InvalidOperationException("Unable to find seeded admin user for equipment seeding");

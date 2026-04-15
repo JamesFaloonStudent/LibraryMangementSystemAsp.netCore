@@ -1,0 +1,30 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+
+@model IEnumerable<UserSummaryResponse>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th class="col">First Name</th>
+            <th class="col">Last Name</th>
+            <th class="col">Email</th>
+            <th class="col">Phone Number</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td class="col">@user.FirstName</td>
+                <td class="col">@user.LastName</td>
+                <td class="col">@user.Email</td>
+                <td class="col">@user.PhoneNumber</td>
+            </tr>
+        }
+    </tbody>
+</table>

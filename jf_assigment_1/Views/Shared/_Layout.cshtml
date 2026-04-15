@@ -47,6 +47,10 @@
                             <li class="nav-item">
                                 <a class="nav-link text-dark" asp-area="" asp-controller="Profile" asp-action="Index"> Profile  </a>
                             </li>
+                                                        
+                        }                       
+                        @if(User.IsInRole("ITAdmin") || User.IsInRole("Employee"))
+                        {
                             <li class="nav-item">
                                 <a class="nav-link text-dark" asp-area="" asp-controller="Equipment" asp-action="Index"> Equipment </a>
                             </li>
@@ -56,9 +60,10 @@
                             <li class="nav-item">
                                 <a class="nav-link text-dark" asp-area="" asp-controller="NotificationPages" asp-action="Index"> Notifications  </a>
                             </li>
+
                             
-                        }                       
-                    </ul>
+                        }
+                        </ul>
                 </div>
             </div>
         </nav>

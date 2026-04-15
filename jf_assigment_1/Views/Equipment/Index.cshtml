@@ -12,6 +12,12 @@
         <tr>
             <th class="col"> AssetTag</th>
             <th class="col"> Actions</th>
+            @if (User.IsInRole(AppRoles.ITAdmin))
+            {
+                <th class="col"> Details </th>
+            }
+
+
         </tr>
     </thead>
     <tbody>
@@ -28,7 +34,10 @@
         }
 </table>
 
+    @if (User.IsInRole(AppRoles.ITAdmin)) {
+        <a asp-action="Create" class="btn btn-primary">Create New Equipment</a>
 
-    <a asp-action="Create" class="btn btn-primary">Create New Equipment</a>
+    }
+
 
 

@@ -19,12 +19,12 @@ public class AccountController(
     [HttpGet]
     public IActionResult Login()
     {
-        return View(new User());
+        return View(new AppUser());
     }
 
     [AllowAnonymous]
     [HttpPost]
-    public async Task<IActionResult> Login(User user)
+    public async Task<IActionResult> Login(AppUser user)
     {
         if (string.IsNullOrWhiteSpace(user.Email) || string.IsNullOrWhiteSpace(user.Password))
         {
@@ -133,12 +133,12 @@ public class AccountController(
     [HttpGet]
     public IActionResult SignUp()
     {
-        return View(new User());
+        return View(new AppUser());
     }
 
     [AllowAnonymous]
     [HttpPost]
-    public async Task<IActionResult> SignUp(User user)
+    public async Task<IActionResult> SignUp(AppUser user)
     {
         if (!ModelState.IsValid || string.IsNullOrWhiteSpace(user.Email) || string.IsNullOrWhiteSpace(user.Password))
         {
@@ -189,6 +189,48 @@ public class AccountController(
 
         return View("Results");
     }
+
+
+    [Authorize(Roles = "ITAdmin")]
+    [HttpPost]
+    public async Task<IActionResult> GetUsers()
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Post, $"{_apiBaseUrl}/user/all");
+        if (Request.Headers.TryGetValue("Cookie", out var cookieHeader))
+        {
+            request.Headers.TryAddWithoutValidation("Cookie", cookieHeader.ToString());
+        }
+
+        try
+        {
+            using var response = await httpClientFactory.CreateClient().SendAsync(request);
+            
+            if (!response.IsSuccessStatusCode)
+            {
+                ViewBag.message = $"Error fetching users: {response.StatusCode}";
+                return View("Results");
+            }
+
+            UserSummaryResponse[]? users = await response.Content.ReadFromJsonAsync<UserSummaryResponse[]>();
+            return View("Users", users ?? []);
+        }
+        catch (HttpRequestException ex)
+        {
+            ViewBag.message = $"Unable to reach user service: {ex.Message}";
+            return View("Results");
+        }
+        catch (System.Text.Json.JsonException ex)
+        {
+            ViewBag.message = $"Invalid response from user service: {ex.Message}";
+            return View("Results");
+        }
+        catch (Exception ex)
+        {
+            ViewBag.message = $"Error fetching users: {ex.Message}";
+            return View("Results");
+        }
+    }
+
 
     [Authorize]
     [HttpGet]

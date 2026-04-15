@@ -4,14 +4,14 @@ namespace jf_assigment_1.Services;
 
 public class UserRepository(LibraryMangementDbContext dbContext) : IUserRepository
 {
-    public List<User> GetAllUsers()
+    public List<AppUser> GetAllUsers()
     {
         return dbContext.Users.ToList();
     }
 
-    public User GetUserById(int id)
+    public AppUser GetUserById(int id)
     {
-        User? user = dbContext.Users.FirstOrDefault(u => u.Id == id);
+        AppUser? user = dbContext.Users.FirstOrDefault(u => u.Id == id);
         if (user == null)
         {
             throw new Exception("User not found");
@@ -20,9 +20,9 @@ public class UserRepository(LibraryMangementDbContext dbContext) : IUserReposito
         return user;
     }
 
-    public User GetUserByEmail(string email)
+    public AppUser GetUserByEmail(string email)
     {
-        User? user = dbContext.Users.FirstOrDefault(u => u.Email == email);
+        AppUser? user = dbContext.Users.FirstOrDefault(u => u.Email == email);
         if (user == null)
         {
             throw new Exception("User not found");

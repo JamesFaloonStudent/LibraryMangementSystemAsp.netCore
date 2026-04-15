@@ -25,7 +25,7 @@ namespace jf_assigment_1.Controllers
                 return RedirectToAction("Login", "Account");
             }
 
-            User user = userRepository.GetUserByEmail(email);
+            AppUser user = userRepository.GetUserByEmail(email);
             List<BorrowRecord> borrowRecord = borrowRecordRepository.GetBorrowRecordsByUser(user);
 
             foreach (BorrowRecord record in borrowRecord)
@@ -46,7 +46,7 @@ namespace jf_assigment_1.Controllers
                 return RedirectToAction("Login", "Account");
             }
 
-            User user = userRepository.GetUserByEmail(email);
+            AppUser user = userRepository.GetUserByEmail(email);
             Book book = bookRepository.GetBookByISBN(isbn);
             Console.WriteLine($"User {user.Email} is borrowing book {book.Title} with {isbn}");
             BorrowRecord borrowRecord = new BorrowRecord
@@ -90,7 +90,7 @@ namespace jf_assigment_1.Controllers
                 return RedirectToAction("Login", "Account");
             }
 
-            User user = userRepository.GetUserByEmail(email);
+            AppUser user = userRepository.GetUserByEmail(email);
             Book book = bookRepository.GetBookByISBN(isbn);
             Console.WriteLine($"User {user.Email} is returning book {book.Title} with {isbn}");
             BorrowRecord borrowRecord = borrowRecordRepository.GetActiveBorrowRecord(user, book);

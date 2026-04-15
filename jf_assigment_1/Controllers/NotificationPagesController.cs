@@ -19,6 +19,10 @@ public class NotificationPagesController(IConfiguration configuration, IHttpClie
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
         using var request = new HttpRequestMessage(HttpMethod.Post, $"{_apiBaseUrl}/api/notifications/read/{notificationId}");
+        if (Request.Headers.TryGetValue("Cookie", out var cookieHeader))
+        {
+            request.Headers.TryAddWithoutValidation("Cookie", cookieHeader.ToString());
+        }
         try
         {
             using HttpResponseMessage response = await httpClientFactory.CreateClient().SendAsync(request);
@@ -45,6 +49,10 @@ public class NotificationPagesController(IConfiguration configuration, IHttpClie
     public async Task<IActionResult> Generate()
     {
         using var request = new HttpRequestMessage(HttpMethod.Post, $"{_apiBaseUrl}/api/notifications/generate");
+        if (Request.Headers.TryGetValue("Cookie", out var cookieHeader))
+        {
+            request.Headers.TryAddWithoutValidation("Cookie", cookieHeader.ToString());
+        }
         try
         {
             using HttpResponseMessage response = await httpClientFactory.CreateClient().SendAsync(request);
@@ -76,6 +84,10 @@ public class NotificationPagesController(IConfiguration configuration, IHttpClie
     {
         var id = User.FindFirstValue(ClaimTypes.NameIdentifier);
         using var request = new HttpRequestMessage(HttpMethod.Get, $"{_apiBaseUrl}/api/notifications/user/{id}");
+        if (Request.Headers.TryGetValue("Cookie", out var cookieHeader))
+        {
+            request.Headers.TryAddWithoutValidation("Cookie", cookieHeader.ToString());
+        }
 
         HttpClient client = httpClientFactory.CreateClient();
 

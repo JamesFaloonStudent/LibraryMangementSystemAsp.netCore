@@ -32,7 +32,7 @@ builder.Services.AddAuthorization();
 
 builder.Services.AddDbContext<LibraryMangementDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("Library")));
-builder.Services.AddIdentityCore<User>(options =>
+builder.Services.AddIdentityCore<AppUser>(options =>
     {
         options.Password.RequiredLength = 8;
         options.Password.RequireDigit = true;

@@ -183,6 +183,10 @@ public class EquipmentController(IEquimentRepostiory repo, IHttpClientFactory ht
                 Content = new StringContent(System.Text.Json.JsonSerializer.Serialize(equipment), System.Text.Encoding.UTF8, "application/json")
 
             };
+            if (Request.Headers.TryGetValue("Cookie", out var cookieHeader))
+            {
+                request.Headers.TryAddWithoutValidation("Cookie", cookieHeader.ToString());
+            }
 
             HttpResponseMessage response;
             try

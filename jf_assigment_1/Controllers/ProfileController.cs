@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace jf_assigment_1.Controllers
 {
-    [Authorize(Roles = AppRoles.ITAdmin)]
+    [Authorize]
     public class ProfileController(
         IHttpClientFactory httpClientFactory,
         IConfiguration configuration) : Controller
@@ -18,12 +18,12 @@ namespace jf_assigment_1.Controllers
         [HttpGet]
         public IActionResult Index()
         {
-            return View(new User());
+            return View(new AppUser());
         }
 
 
         [HttpPost]
-        public async Task<IActionResult> Update(User user)
+        public async Task<IActionResult> Update(AppUser user)
         {
             if (string.IsNullOrWhiteSpace(user.Password) || string.IsNullOrWhiteSpace(user.UserName))
             {
@@ -73,7 +73,7 @@ namespace jf_assigment_1.Controllers
                 {
                     ViewBag.IsError = false;
                     ViewBag.Message = "Profile updated successfully.";
-                    return View("Index", new User());
+                    return View("Index", new AppUser());
                 }
 
                 string message = response.StatusCode switch

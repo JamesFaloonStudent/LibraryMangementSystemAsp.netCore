@@ -12,7 +12,7 @@ public class LoanRepository(LibraryMangementDbContext dbContext) : ILoanReposito
 
             Equipment equipment = await dbContext.Equipment.FindAsync(equipmentId) ?? throw new Exception("Equipment not found");
 
-            User? user = await dbContext.Users.FindAsync(userId) ?? throw new Exception("User not found");
+            AppUser? user = await dbContext.Users.FindAsync(userId) ?? throw new Exception("User not found");
           
 
             Loan loan = new Loan
@@ -53,7 +53,7 @@ public class LoanRepository(LibraryMangementDbContext dbContext) : ILoanReposito
     {
         Loan? loan = await dbContext.Loans.FindAsync(id) ?? throw new Exception("Loan not found");
         Equipment equipment = await dbContext.Equipment.FindAsync(loan.EquipmentId) ?? throw new Exception("Equipment not found");
-        User? user = await dbContext.Users.FindAsync(userId) ?? throw new Exception("User not found");
+        AppUser? user = await dbContext.Users.FindAsync(userId) ?? throw new Exception("User not found");
 
         if (user == null || user.Id != loan.UserId)
         {

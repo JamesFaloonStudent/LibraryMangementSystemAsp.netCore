@@ -82,7 +82,6 @@ namespace jf_assigment_1.Controllers
 
         [HttpPost]
         [Authorize]
-        [Route("return/{loanId:int}")]
         public async Task<IActionResult> Return(int loanId)
         {
             var Id = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -102,6 +101,41 @@ namespace jf_assigment_1.Controllers
                 {
                     string details = await response.Content.ReadAsStringAsync();
                     ViewBag.message = $"Failed to return equipment: {Id} {request.RequestUri} {(int)response.StatusCode} {response.StatusCode}. {details}";
+                    return View("Results");
+                }
+            }
+            catch (Exception ex)
+            {
+                ViewBag.message = $"Error connecting to API: {ex.Message}";
+                return View("Results");
+            }
+        }
+
+
+        [HttpPost]
+        [Authorize]
+        [Route("GetAll")]
+        public async Task<IActionResult> GetAll(int loanId)
+        {
+            var Id = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            using var request = new HttpRequestMessage(HttpMethod.Post, $"{_apiBaseUrl}/api/loan/all");
+            if (Request.Headers.TryGetValue("Cookie", out var cookieHeader))
+            {
+                request.Headers.TryAddWithoutValidation("Cookie", cookieHeader.ToString());
+            }
+            try
+            {
+                using HttpResponseMessage response = await httpClientFactory.CreateClient().SendAsync(request);
+                if (response.IsSuccessStatusCode)
+                {
+                    IEnumerable<LoanSummaryResponse> loans = await response.Content.ReadFromJsonAsync<IEnumerable<LoanSummaryResponse>>();
+
+                    return View("loans", loans);
+                }
+                else
+                {
+                    string details = await response.Content.ReadAsStringAsync();
+                    ViewBag.message = $"Failed to renew loan: {Id} {request.RequestUri} {(int)response.StatusCode} {response.StatusCode}. {details}";
                     return View("Results");
                 }
             }

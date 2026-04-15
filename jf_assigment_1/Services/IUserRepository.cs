@@ -2,7 +2,7 @@
 
 public interface IUserRepository
 {
-    public List<User> GetAllUsers();
-    public User GetUserById(int id);
-    public User GetUserByEmail(string email);
+    public List<AppUser> GetAllUsers();
+    public AppUser GetUserById(int id);
+    public AppUser GetUserByEmail(string email);
 }

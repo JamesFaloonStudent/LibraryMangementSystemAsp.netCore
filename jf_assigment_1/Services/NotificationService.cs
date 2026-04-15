@@ -24,9 +24,10 @@ public class NotificationService(LibraryMangementDbContext dbContext, ILoanRepos
             await dbContext.Notifications.AddAsync(notification);
         }
         await dbContext.SaveChangesAsync();
+    }
         
        
-    }
+
 
     public async Task<IEnumerable<Notification>> GetOverdueNotifications()
     {

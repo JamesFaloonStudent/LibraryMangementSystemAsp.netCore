@@ -22,7 +22,7 @@
                 <td class="col">@item.EquipmentId</td>
                 <td class="col">@item.ExpectedReturnDate.ToShortDateString()</td>
                 <td class="col">
-                    <form asp-action="Return" asp-route-id="@item.Id" method="post">
+                    <form asp-action="Return" asp-route-loanId="@item.Id" method="post">
                         <button type="submit" class="btn btn-primary btn-sm">Return</button>
                     </form>
                 </td>
@@ -30,6 +30,15 @@
         }
     </tbody>
 </table>
+
+
+@if(User.IsInRole(AppRoles.ITAdmin))
+{
+    <form method="post" asp-action="GetAll" asp-controller="Loan">
+        <button type="submit" class="btn btn-secondary mt-3">View All Loans</button>
+    </form>
+}
+
 
 
 
